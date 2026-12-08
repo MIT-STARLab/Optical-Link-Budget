@@ -351,7 +351,7 @@ def LOWTRAN_transmittance(zenith,lambda_min,lambda_max,step=1e7/20,model=5,H=0,h
 
     c1 = {'model': model,
           'ihaze': haze,
-          'h1': H*1e3,
+          'h1': H*1e-3,  # m -> km
           'angle': degrees(zenith),
           'wlshort': lambda_min*1e9,
           'wllong': lambda_max*1e9,
