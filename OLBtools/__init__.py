@@ -271,8 +271,8 @@ def gaussian_beam_encircled_ratio(tx_radius, wavelength, distance, rx_radius, M2
     # beam cut-off ratio
     c = rx_radius / rx_radius_prop
 
-    ratio = (1-np.exp(-2*c**2))
-    return ratio
+    # Avoid subtracting nearly equal numbers for small receivers.
+    return -np.expm1(-2*c**2)
     
 def fwhm_divergence_to_1e2_beam_radius(fwhm, wavelength):
     # From Matlab linkbudget, author O cierny
